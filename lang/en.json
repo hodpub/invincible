@@ -404,7 +404,9 @@
       },
       "DamageInfo": {
         "DamageTaken": "Damage Taken",
-        "DamageInfo": "<strong>{actor}</strong> took <strong>{damage}</strong> damage.",
+        "DamageInfo": "<strong>{actor}</strong> took <strong>{damage}</strong> damage (attack damage: {attackDamage} | armor: {armor}).",
+        "NoDamage": "Attacked, but no damage taken",
+        "NoDamageInfo": "<strong>{actor}</strong> was attacked, but got no damage (attack damage: {attackDamage} | armor: {armor}).",
         "CriticalInjury": "They also took <strong>{ciName}</strong> critical injury."
       }
     },

@@ -89,8 +89,15 @@ export async function applyTargetDamage(message, roll) {
     if (target.actor?.system.bonuses?.armorProtection && !roll.options.bypassArmor)
       protection = Math.max(...Object.values(target.actor.system.bonuses.armorProtection));
     const damage = Math.max(0, roll.attackDamage - protection);
-    if (!damage)
+    if (!damage) {
+      const noDamage = game.i18n.format("INVINCIBLE.Chat.DamageInfo.NoDamageInfo", {
+        actor: target.actor.name,
+        attackDamage: roll.attackDamage,
+        armor: protection
+      });
+      await InvincibleChatMessage.sendToChat(target.actor, game.i18n.localize("INVINCIBLE.Chat.DamageInfo.NoDamage"), noDamage, { shiftKey: true });
       continue;
+    }
 
     if (roll.options.conditionToApply)
       target.actor.createEmbeddedDocuments(condition.documentName, [condition]);
@@ -102,7 +109,7 @@ export async function applyTargetDamage(message, roll) {
     changes["system.derived.health.value"] = Math.max(0, newHealth);
     await target.actor.update(changes);
 
-    let content = `<p>${game.i18n.format("INVINCIBLE.Chat.DamageInfo.DamageInfo", { actor: target.actor.name, damage: damage })}</p>`
+    let content = `<p>${game.i18n.format("INVINCIBLE.Chat.DamageInfo.DamageInfo", { actor: target.actor.name, damage: damage, attackDamage: roll.attackDamage, armor: protection })}</p>`
     if (newHealth < 0) {
       let ciRoll = await Roll.create(`1d6 + ${newHealth * -1}`).roll();
       let ciDraw = await criticalInjuries.draw({ roll: ciRoll, displayChat: false });
