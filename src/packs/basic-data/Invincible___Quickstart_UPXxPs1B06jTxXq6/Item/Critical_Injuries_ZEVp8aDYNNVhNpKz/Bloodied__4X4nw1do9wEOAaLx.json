@@ -20,19 +20,19 @@
       "system": {},
       "changes": [
         {
-          "key": "bonus.system.attributes.reason.value",
+          "key": "bonus.reason",
           "mode": 2,
           "value": "-2",
           "priority": null
         },
         {
-          "key": "bonus.system.attributes.intuition.value",
+          "key": "bonus.intuition",
           "mode": 2,
           "value": "-2",
           "priority": null
         },
         {
-          "key": "bonus.system.attributes.presence.value",
+          "key": "bonus.presence",
           "mode": 2,
           "value": "-2",
           "priority": null

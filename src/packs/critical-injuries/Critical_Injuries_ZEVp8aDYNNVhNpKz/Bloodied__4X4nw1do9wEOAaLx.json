@@ -20,21 +20,21 @@
       "system": {
         "changes": [
           {
-            "key": "bonus.system.attributes.reason.value",
+            "key": "bonus.reason",
             "value": -2,
             "priority": null,
             "type": "add",
             "phase": "initial"
           },
           {
-            "key": "bonus.system.attributes.intuition.value",
+            "key": "bonus.intuition",
             "value": -2,
             "priority": null,
             "type": "add",
             "phase": "initial"
           },
           {
-            "key": "bonus.system.attributes.presence.value",
+            "key": "bonus.presence",
             "value": -2,
             "priority": null,
             "type": "add",

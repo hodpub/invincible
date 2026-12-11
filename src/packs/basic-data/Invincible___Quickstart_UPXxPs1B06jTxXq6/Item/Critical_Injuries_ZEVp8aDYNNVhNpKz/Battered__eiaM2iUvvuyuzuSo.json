@@ -20,19 +20,19 @@
       "system": {},
       "changes": [
         {
-          "key": "bonus.system.attributes.fighting.value",
+          "key": "bonus.fighting",
           "mode": 2,
           "value": "-2",
           "priority": null
         },
         {
-          "key": "bonus.system.attributes.agility.value",
+          "key": "bonus.agility",
           "mode": 2,
           "value": "-2",
           "priority": null
         },
         {
-          "key": "bonus.system.attributes.strength.value",
+          "key": "bonus.strength",
           "mode": 2,
           "value": "-2",
           "priority": null
